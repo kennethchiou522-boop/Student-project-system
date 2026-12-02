@@ -1000,34 +1000,90 @@ async function callAPI(action, payload = {}) {
         password
       };
 
-      google.script.run
-        .withSuccessHandler(function(result) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '✅ 送出登記';
+     callAPI(
+  "addProject",
+  {
+    formData
+  }
+)
+.then(result => {
 
-          if (result.success) {
-            showToast(result.message, 'success');
-            document.getElementById('registerForm').reset();
-            document.getElementById('projectNameCount').textContent = '0/50';
-            document.getElementById('descriptionCount').textContent = '0/500';
+  submitBtn.disabled = false;
 
-            // 移除第3位成員（如果有）
-            const members = document.querySelectorAll('#membersContainer .member-item');
-            if (members.length > 2) {
-              members[2].remove();
-              document.getElementById('addMemberBtn').disabled = false;
-              document.getElementById('addMemberBtn').textContent = '➕ 新增第 3 位成員';
-            }
-          } else {
-            showToast(result.message, 'error');
-          }
-        })
-        .withFailureHandler(function(error) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '✅ 送出登記';
-          showToast('系統錯誤：' + error.message, 'error');
-        })
-        .addProject(formData);
+  submitBtn.textContent =
+    '✅ 送出登記';
+
+  if(result.success){
+
+    showToast(
+      result.message,
+      'success'
+    );
+
+    document
+      .getElementById(
+        'registerForm'
+      )
+      .reset();
+
+    document
+      .getElementById(
+        'projectNameCount'
+      )
+      .textContent = '0/50';
+
+    document
+      .getElementById(
+        'descriptionCount'
+      )
+      .textContent = '0/500';
+
+    const members =
+      document.querySelectorAll(
+        '#membersContainer .member-item'
+      );
+
+    if(members.length > 2){
+
+      members[2].remove();
+
+      document
+        .getElementById(
+          'addMemberBtn'
+        )
+        .disabled = false;
+
+      document
+        .getElementById(
+          'addMemberBtn'
+        )
+        .textContent =
+          '➕ 新增第 3 位成員';
+    }
+
+  }else{
+
+    showToast(
+      result.message,
+      'error'
+    );
+
+  }
+
+})
+.catch(error => {
+
+  submitBtn.disabled = false;
+
+  submitBtn.textContent =
+    '✅ 送出登記';
+
+  showToast(
+    error.message,
+    'error'
+  );
+
+});
     });
 
     // ==================== 載入專題列表 ====================
