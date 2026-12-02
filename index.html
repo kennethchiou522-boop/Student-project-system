@@ -836,8 +836,30 @@
   </div>
 
   <script>
-    let allProjects = [];
-    let currentEditProjectId = null;
+   const API_URL =
+"https://script.google.com/macros/s/AKfycbx4S9lTtHDd6CClG43bvj9ZjujaQvE10wpA_UKZZGgHwx-8kiuswijiXSxUceGoyps8/exec";
+
+let allProjects = [];
+let currentEditProjectId = null;
+
+async function callAPI(action, payload = {}) {
+
+  const response = await fetch(
+    API_URL,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action,
+        ...payload
+      })
+    }
+  );
+
+  return await response.json();
+}
 
     // ==================== Tab 切換 ====================
     function switchTab(tabName) {
