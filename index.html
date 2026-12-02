@@ -1031,30 +1031,51 @@ async function callAPI(action, payload = {}) {
     });
 
     // ==================== 載入專題列表 ====================
-    function loadProjects() {
-      const loading = document.getElementById('queryLoading');
-      const grid = document.getElementById('projectsGrid');
+   function loadProjects() {
 
-      loading.classList.add('active');
-      grid.innerHTML = '';
+  const loading =
+    document.getElementById('queryLoading');
 
-      google.script.run
-        .withSuccessHandler(function(result) {
-          loading.classList.remove('active');
+  const grid =
+    document.getElementById('projectsGrid');
 
-          if (result.success) {
-            allProjects = result.data;
-            displayProjects(allProjects);
-          } else {
-            showToast(result.message, 'error');
-          }
-        })
-        .withFailureHandler(function(error) {
-          loading.classList.remove('active');
-          showToast('載入失敗：' + error.message, 'error');
-        })
-        .getProjectList();
-    }
+  loading.classList.add('active');
+
+  grid.innerHTML = '';
+
+  callAPI("getProjects")
+
+    .then(result => {
+
+      loading.classList.remove('active');
+
+      if(result.success){
+
+        allProjects = result.data;
+
+        displayProjects(allProjects);
+
+      }else{
+
+        showToast(result.message,'error');
+
+      }
+
+    })
+
+    .catch(error => {
+
+      loading.classList.remove('active');
+
+      showToast(
+        '載入失敗：' +
+        error.message,
+        'error'
+      );
+
+    });
+
+}
 
     // ==================== 顯示專題 ====================
     function displayProjects(projects) {
